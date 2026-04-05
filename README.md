@@ -60,11 +60,12 @@ fino/
 - Currency shown in INR (₹) by default — can be changed in Settings.
 
 ## Screens
-*(Add screenshots here)*
-- Dashboard.png
-- Transactions.png
-- AddGoal.png
-- InsightsCharts.png
+<p align="center">
+  <img src="Screenshots/screenshot_1.png" width="22%" />
+  <img src="Screenshots/screenshot_2.png" width="22%" />
+  <img src="Screenshots/screenshot_3.png" width="22%" />
+  <img src="Screenshots/screenshot_4.png" width="22%" />
+</p>
 
 ## Future Improvements
 - iCloud sync across devices via CloudKit
