@@ -109,10 +109,10 @@ struct GoalCard: View {
     private func leftLabel(prog: Double) -> String {
         switch goal.goalType {
         case .savings:
-            return "$\(String(format: "%.0f", goal.currentAmount))"
+            return "\(goal.currentAmount.inRupees)"
         case .budgetLimit:
             let spent = evaluator.budgetSpent(for: goal, transactions: transactions)
-            return "$\(String(format: "%.0f", spent))"
+            return "\(spent.inRupees)"
         case .noSpend:
             let streak = evaluator.currentStreak(for: goal, transactions: transactions)
             return "\(streak) days"
@@ -122,9 +122,9 @@ struct GoalCard: View {
     private func rightLabel(prog: Double) -> String {
         switch goal.goalType {
         case .savings:
-            return "$\(String(format: "%.0f", goal.targetAmount))"
+            return "\(goal.targetAmount.inRupees)"
         case .budgetLimit:
-            return "$\(String(format: "%.0f", goal.targetAmount))"
+            return "\(goal.targetAmount.inRupees)"
         case .noSpend:
             return "\(Int(goal.targetAmount)) days"
         }

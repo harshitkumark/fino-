@@ -206,7 +206,7 @@ struct TransactionsView: View {
                         .font(.system(.body, design: .rounded))
 
                     HStack {
-                        Text("$")
+                        Text("₹")
                             .foregroundStyle(.secondary)
                         TextField("Amount", text: $viewModel.formAmount)
                             .keyboardType(.decimalPad)

@@ -52,7 +52,7 @@ struct StatCard: View {
 #Preview {
     StatCard(
         title: "Income",
-        value: "$5,200",
+        value: "₹65,000",
         icon: "arrow.down.circle.fill",
         gradient: AppTheme.incomeGradient,
         subtitle: "This month"

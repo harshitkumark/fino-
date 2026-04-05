@@ -157,7 +157,7 @@ struct HomeView: View {
                         Text("Income")
                             .font(.system(size: 11, weight: .semibold, design: .rounded))
                             .foregroundStyle(.white.opacity(0.55))
-                        Text("$\(viewModel.totalIncome, specifier: "%.2f")")
+                        Text("\(viewModel.totalIncome.inRupees)")
                             .font(.system(size: 16, weight: .bold, design: .rounded))
                             .foregroundStyle(.white)
                     }
@@ -186,7 +186,7 @@ struct HomeView: View {
                         Text("Expenses")
                             .font(.system(size: 11, weight: .semibold, design: .rounded))
                             .foregroundStyle(.white.opacity(0.55))
-                        Text("$\(viewModel.totalExpenses, specifier: "%.2f")")
+                        Text("\(viewModel.totalExpenses.inRupees)")
                             .font(.system(size: 16, weight: .bold, design: .rounded))
                             .foregroundStyle(.white)
                     }
@@ -239,7 +239,7 @@ struct HomeView: View {
                                 Text("Total")
                                     .font(.system(size: 10, weight: .medium, design: .rounded))
                                     .foregroundStyle(.secondary)
-                                Text("$\(String(format: "%.0f", viewModel.totalExpenses))")
+                                Text("\(viewModel.totalExpenses.inRupees)")
                                     .font(.system(size: 16, weight: .bold, design: .rounded))
                                     .foregroundStyle(Color(hex: "#1A1A2E"))
                             }
@@ -308,7 +308,7 @@ struct HomeView: View {
                                 .foregroundStyle(Color(hex: "#E5E5EA"))
                             AxisValueLabel {
                                 if let val = value.as(Double.self) {
-                                    Text("$\(Int(val))")
+                                    Text("\(val.inRupees)")
                                         .font(.system(size: 10, weight: .medium, design: .rounded))
                                         .foregroundStyle(Color(hex: "#8E8E9A"))
                                 }
@@ -403,7 +403,7 @@ struct HomeView: View {
             Spacer()
 
             // Amount
-            Text("\(transaction.isExpense ? "-" : "+")$\(transaction.amount, specifier: "%.2f")")
+            Text("\(transaction.isExpense ? "-" : "+")\(transaction.amount.inRupees)")
                 .font(.system(size: 15, weight: .bold, design: .rounded))
                 .foregroundStyle(transaction.isExpense ? AppTheme.expense : AppTheme.income)
         }
@@ -468,7 +468,8 @@ struct HomeView: View {
                         Text("Saved")
                             .font(.system(size: 11, weight: .medium, design: .rounded))
                             .foregroundStyle(Color(hex: "#8E8E9A"))
-                        Text("$\(String(format: "%.2f", max(0, viewModel.totalIncome - viewModel.totalExpenses)))")
+                        let saved = max(0, viewModel.totalIncome - viewModel.totalExpenses)
+                        Text("\(saved.inRupees)")
                             .font(.system(size: 15, weight: .bold, design: .rounded))
                             .foregroundStyle(AppTheme.income)
                     }
@@ -479,7 +480,7 @@ struct HomeView: View {
                         Text("Total Income")
                             .font(.system(size: 11, weight: .medium, design: .rounded))
                             .foregroundStyle(Color(hex: "#8E8E9A"))
-                        Text("$\(String(format: "%.2f", viewModel.totalIncome))")
+                        Text("\(viewModel.totalIncome.inRupees)")
                             .font(.system(size: 15, weight: .bold, design: .rounded))
                             .foregroundStyle(Color(hex: "#1A1A2E"))
                     }

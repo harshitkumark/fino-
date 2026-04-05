@@ -56,3 +56,15 @@ enum AppTheme {
         endPoint: .trailing
     )
 }
+
+// MARK: - Currency Formatter
+extension Double {
+    var inRupees: String {
+        let formatter = NumberFormatter()
+        formatter.numberStyle = .currency
+        formatter.currencyCode = "INR"
+        formatter.currencySymbol = "₹"
+        formatter.maximumFractionDigits = 0
+        return formatter.string(from: NSNumber(value: self)) ?? "₹0"
+    }
+}

@@ -35,7 +35,7 @@ struct TransactionRow: View {
             Spacer()
 
             // Amount
-            Text("\(transaction.isExpense ? "-" : "+")$\(transaction.amount, specifier: "%.2f")")
+            Text("\(transaction.isExpense ? "-" : "+")\(transaction.amount.inRupees)")
                 .font(.system(size: 15, weight: .bold, design: .rounded))
                 .foregroundStyle(transaction.isExpense ? AppTheme.expense : AppTheme.income)
         }

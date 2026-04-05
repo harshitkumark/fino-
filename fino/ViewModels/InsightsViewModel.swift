@@ -103,9 +103,9 @@ final class InsightsViewModel {
         
         let diff = thisWeekSum - lastWeekSum
         let isMore = diff > 0
-        let formatDiff = String(format: "%.0f", abs(diff))
+        let absDiff = abs(diff)
         
-        let text = isMore ? "↑ $\(formatDiff) more than last week" : "↓ $\(formatDiff) less than last week"
+        let text = isMore ? "↑ \(absDiff.inRupees) more than last week" : "↓ \(absDiff.inRupees) less than last week"
         return WeeklyDiff(text: text, isMore: isMore)
     }
 

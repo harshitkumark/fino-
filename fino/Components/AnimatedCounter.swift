@@ -12,7 +12,7 @@ struct AnimatedCounter: View {
 
     @State private var displayedValue: Double = 0
 
-    init(value: Double, prefix: String = "$", specifier: String = "%.2f") {
+    init(value: Double, prefix: String = "₹", specifier: String = "%.0f") {
         self.value = value
         self.prefix = prefix
         self.specifier = specifier

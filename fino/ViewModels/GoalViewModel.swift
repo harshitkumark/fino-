@@ -190,12 +190,12 @@ final class GoalViewModel {
         switch goal.goalType {
         case .savings:
             let rem = max(goal.targetAmount - goal.currentAmount, 0)
-            return "$\(String(format: "%.0f", rem)) remaining"
+            return "\(rem.inRupees) remaining"
             
         case .budgetLimit:
             let spent = budgetSpent(for: goal, transactions: transactions)
             let rem = max(goal.targetAmount - spent, 0)
-            return "$\(String(format: "%.0f", rem)) left over"
+            return "\(rem.inRupees) left over"
             
         case .noSpend:
             let str = currentStreak(for: goal, transactions: transactions)

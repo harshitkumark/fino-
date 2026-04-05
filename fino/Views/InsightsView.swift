@@ -86,7 +86,7 @@ struct InsightsView: View {
                         .background(AppTheme.primary.opacity(0.12), in: Circle())
                         .padding(.bottom, 8)
                         
-                    Text("\(top.category.name) — $\(String(format: "%.0f", top.amount))")
+                    Text("\(top.category.name) — \(top.amount.inRupees)")
                         .font(.system(size: 22, weight: .bold, design: .rounded))
                         .foregroundStyle(Color(hex: "#1A1A2E"))
                         .multilineTextAlignment(.center)
@@ -143,7 +143,7 @@ struct InsightsView: View {
                                 .foregroundStyle(Color(hex: "#E5E5EA"))
                             AxisValueLabel {
                                 if let val = value.as(Double.self) {
-                                    Text("$\(Int(val))")
+                                    Text("\(val.inRupees)")
                                         .font(.system(size: 10, weight: .medium, design: .rounded))
                                         .foregroundStyle(Color(hex: "#8E8E9A"))
                                 }
@@ -181,7 +181,7 @@ struct InsightsView: View {
                                 .foregroundStyle(Color(hex: "#E5E5EA"))
                             AxisValueLabel {
                                 if let val = value.as(Double.self) {
-                                    Text("$\(Int(val))")
+                                    Text("\(val.inRupees)")
                                         .font(.system(size: 10, weight: .medium, design: .rounded))
                                         .foregroundStyle(Color(hex: "#8E8E9A"))
                                 }

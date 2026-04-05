@@ -128,7 +128,7 @@ struct GoalsView: View {
             VStack(spacing: 4) {
                 let savingsGoals = goals.filter { $0.goalType == .savings }
                 let totalSaved = savingsGoals.reduce(0) { $0 + $1.currentAmount }
-                Text("$\(String(format: "%.0f", totalSaved))")
+                Text("\(totalSaved.inRupees)")
                     .font(.system(size: 28, weight: .bold, design: .rounded))
                     .foregroundStyle(AppTheme.income)
                 Text("Total Saved")
@@ -182,7 +182,7 @@ struct GoalsView: View {
 
                     if viewModel.newType == .savings || viewModel.newType == .budgetLimit {
                         HStack {
-                            Text("$")
+                            Text("₹")
                                 .foregroundStyle(.secondary)
                             TextField(viewModel.newType == .savings ? "Target amount" : "Budget limit", text: $viewModel.newTargetAmount)
                                 .keyboardType(.decimalPad)
@@ -310,12 +310,12 @@ struct GoalsView: View {
 
                     let prog = viewModel.progress(for: goal, transactions: transactions)
                     let rem = max(goal.targetAmount - goal.currentAmount, 0)
-                    Text("$\(String(format: "%.2f", rem)) remaining")
+                    Text("\(rem.inRupees) remaining")
                         .font(.system(size: 15, weight: .medium, design: .rounded))
                         .foregroundStyle(.secondary)
 
                     HStack {
-                        Text("$")
+                        Text("₹")
                             .font(.system(size: 28, weight: .bold, design: .rounded))
                             .foregroundStyle(.secondary)
                         TextField("0", text: $viewModel.contributeAmount)
